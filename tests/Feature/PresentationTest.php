@@ -26,9 +26,12 @@ it('locks loading or disabled buttons and removes navigation from disabled ancho
     expect($html)->toContain('disabled', 'aria-disabled="true"', 'aria-busy="' . ($state === 'loading' ? 'true' : 'false') . '"');
     $anchor = Blade::render('<x-sirius::button as="a" href="/private" tabindex="0" ' . $state . '>Download</x-sirius::button>');
     expect($anchor)->toContain('aria-disabled="true"', 'tabindex="-1"', 'role="link"');
-    expect($anchor)->not->toContain('href=', 'tabindex="0"');
+    expect($anchor)->not->toContain(' href=', ' tabindex="0"');
     if ($state === 'loading') {
-        expect($html)->toContain('sir-spinner');
+        expect($html)->toContain('sir-button--loading', 'sir-spinner', 'sir-button-icon', 'data-sir-button-unlock');
+        expect($anchor)->toContain('data-sir-button-href="/private"', 'data-sir-button-tabindex="0"');
+    } else {
+        expect($anchor)->not->toContain('data-sir-button-unlock', 'data-sir-button-href');
     }
 })->with(['loading', 'disabled']);
 

@@ -2252,6 +2252,11 @@ dialog .sir-date-calendar.flatpickr-calendar, [data-sir-dropdown] .sir-date-cale
         padding: .375rem .625rem;
     }
 
+    .sir-button:not(.sir-button--loading) > .sir-spinner,
+    .sir-button--loading > .sir-button-icon {
+        display: none;
+    }
+
     .sir-button.sir-size--lg {
         font-size: var(--sir-font-size-lg);
         padding: .625rem 1rem;

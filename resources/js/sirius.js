@@ -99,7 +99,58 @@ const presentationOwner = Symbol.for('sirius.ui.presentation');
 if (!window[presentationOwner]) {
     window[presentationOwner] = true;
     const dismissed = new WeakMap();
-    const isLocked = element => element?.matches('[data-sir-button][aria-disabled="true"], [data-sir-button][aria-busy="true"], [data-sir-button][disabled]');
+    const loadingClass = 'sir-button--loading';
+    const isLocked = element => element?.matches(`.${loadingClass}, [aria-disabled="true"], [aria-busy="true"], [disabled]`);
+
+    function syncButton(button) {
+        const loading = button.classList.contains(loadingClass);
+        if (button.getAttribute('aria-busy') === String(loading)) return;
+        button.setAttribute('aria-busy', String(loading));
+
+        if (loading) {
+            if (button.disabled || button.getAttribute('aria-disabled') === 'true') return;
+            button.setAttribute('data-sir-button-unlock', '');
+        } else if (!button.hasAttribute('data-sir-button-unlock')) {
+            return;
+        }
+
+        button.setAttribute('aria-disabled', String(loading));
+        if (button instanceof HTMLButtonElement) {
+            button.disabled = loading;
+        } else {
+            for (const name of ['href', 'tabindex', 'role']) {
+                const saved = 'data-sir-button-' + name;
+                if (loading) {
+                    if (button.hasAttribute(name)) button.setAttribute(saved, button.getAttribute(name));
+                } else {
+                    if (button.hasAttribute(saved)) button.setAttribute(name, button.getAttribute(saved));
+                    else button.removeAttribute(name);
+                    button.removeAttribute(saved);
+                }
+            }
+            if (loading) {
+                button.removeAttribute('href');
+                button.tabIndex = -1;
+                if (!button.hasAttribute('role')) button.setAttribute('role', 'link');
+            }
+        }
+        if (!loading) button.removeAttribute('data-sir-button-unlock');
+    }
+
+    // Also reconcile classes applied before insertion or before the assets loaded.
+    const pendingButton = '[data-sir-button].sir-button--loading:not([aria-busy="true"]), [data-sir-button][aria-busy="true"]:not(.sir-button--loading)';
+    function initializeButtons(root) {
+        if (root.matches?.(pendingButton)) syncButton(root);
+        root.querySelectorAll?.(pendingButton).forEach(syncButton);
+    }
+    new MutationObserver(records => {
+        for (const record of records) {
+            if (record.type === 'childList') record.addedNodes.forEach(initializeButtons);
+            else if (record.target.matches('[data-sir-button]')) syncButton(record.target);
+        }
+    }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+    initializeButtons(document);
+
     const preventLocked = event => {
         const button = event.target instanceof Element ? event.target.closest('[data-sir-button]') : null;
         if (isLocked(button)) {
