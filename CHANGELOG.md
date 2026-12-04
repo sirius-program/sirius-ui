@@ -2,6 +2,16 @@
 
 All notable changes to Sirius UI will be documented in this file.
 
+## [0.1.1]
+
+### Added
+
+- Theme and typography CSS token utilities.
+
+### Fixed
+
+- Select component center aligning items when multiple items are selected.
+
 ## [0.1.0 - Initial Release]
 
 ### Added

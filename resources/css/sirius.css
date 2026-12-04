@@ -1883,7 +1883,7 @@ dialog .sir-date-calendar.flatpickr-calendar, [data-sir-dropdown] .sir-date-cale
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        .sir-toast-panel:popover-open {
+        .sir-toast-panel:popover-open[data-entering="true"] {
             animation: sir-toast-in 160ms ease-out;
         }
 

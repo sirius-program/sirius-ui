@@ -38,7 +38,10 @@
     }
     function home(state) {
         if (state.panel.parentElement !== state.root) {
-            if (nativeOpen(state.panel)) state.panel.hidePopover();
+            if (nativeOpen(state.panel)) {
+                delete state.panel.dataset.entering;
+                state.panel.hidePopover();
+            }
             state.root.append(state.panel);
         }
         delete state.panel._x_teleportBack;
@@ -47,7 +50,11 @@
         // Modal inertness follows DOM ancestry, even for a top-layer popover.
         const destination = modal() || state.root;
         if (state.panel.parentElement !== destination) {
-            if (nativeOpen(state.panel)) state.panel.hidePopover();
+            // Moving a visible Toast must not replay its entry animation.
+            if (nativeOpen(state.panel)) {
+                delete state.panel.dataset.entering;
+                state.panel.hidePopover();
+            }
             // Preserve the original Alpine/Livewire ancestry using their teleport protocol.
             if (destination !== state.root) state.panel._x_teleportBack = state.root;
             else delete state.panel._x_teleportBack;
@@ -93,6 +100,7 @@
         state.status = 'visible';
         state.panel.inert = false;
         delete state.panel.dataset.closing;
+        if (!reduced()) state.panel.dataset.entering = 'true';
         visible.add(state);
         place(state);
         layout();
@@ -132,6 +140,7 @@
         clearTimeout(state.closing);
         state.closing = null;
         delete state.panel.dataset.closing;
+        delete state.panel.dataset.entering;
         const focused = state.focusedClosing || state.panel.contains(document.activeElement);
         state.focusedClosing = false;
         if (nativeOpen(state.panel)) state.panel.hidePopover();
@@ -165,6 +174,7 @@
         if (!immediate && !reduced() && state.panel.isConnected) {
             state.status = 'closing';
             state.panel.inert = true;
+            delete state.panel.dataset.entering;
             state.panel.dataset.closing = 'true';
             state.closing = setTimeout(() => finish(state, reason), 140);
         } else finish(state, reason, !['navigation', 'removed'].includes(reason));
@@ -180,6 +190,9 @@
         panel.addEventListener('pointerleave', () => { state.hovered = false; startTimer(state); });
         panel.addEventListener('focusin', () => stopTimer(state));
         panel.addEventListener('focusout', () => queueMicrotask(() => startTimer(state)));
+        panel.addEventListener('animationend', event => {
+            if (event.target === panel && event.animationName === 'sir-toast-in') delete panel.dataset.entering;
+        });
         panel.addEventListener('keydown', event => {
             if (event.key !== 'Escape') return;
             event.preventDefault();
@@ -257,7 +270,7 @@
         window.Livewire.hook('morph.updating', ({ el, toEl }) => {
             if (!el.matches?.('[data-sir-toast-panel]')) return;
             toEl.inert = el.inert;
-            for (const name of ['dir', 'data-position', 'data-closing']) {
+            for (const name of ['dir', 'data-position', 'data-closing', 'data-entering']) {
                 if (el.hasAttribute(name)) toEl.setAttribute(name, el.getAttribute(name)); else toEl.removeAttribute(name);
             }
         });
