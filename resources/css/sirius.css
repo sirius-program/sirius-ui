@@ -1786,6 +1786,8 @@ dialog .sir-date-calendar.flatpickr-calendar, [data-sir-dropdown] .sir-date-cale
         box-sizing: border-box;
         width: min(24rem, calc(100vw - 2rem));
         max-height: calc((100dvh - 3.5rem) / 3);
+        font-size: var(--sir-font-size-base);
+        text-align: start;
         overflow: auto;
         border: 1px solid var(--sir-tone-border);
         border-radius: var(--sir-radius);

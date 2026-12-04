@@ -2,6 +2,12 @@
 
 All notable changes to Sirius UI will be documented in this file.
 
+## [0.1.2]
+
+### Fixed
+
+- Toast - prevent toast to change the font size and alignment when interacting with alert
+
 ## [0.1.1]
 
 ### Added
