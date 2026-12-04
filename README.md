@@ -158,7 +158,7 @@ Menu supports titled `menu.category` sections and `menu.item` submenus with opti
 
 Blade component names use kebab case, for example `<x-sirius::datetime-picker>`, `<x-sirius::file-upload>`, and `<x-sirius::button-group>`.
 
-Extend `Sirius\Ui\Livewire\Table` and implement `query()` and `columns()`; add `filters()` when needed. Extend `Sirius\Ui\Livewire\Calendar` and implement `events()`. Mount the concrete Chart component in a Livewire view:
+Extend `Sirius\Ui\Livewire\Table` and implement `query()` and `columns()`; add `filters()` when needed. Each `Column` accepts `width` (a CSS width such as `12rem` or `20%`), `class`, and `style`. Classes and inline styles apply to its header and every data cell; columns without a width share the remaining space. Extend `Sirius\Ui\Livewire\Calendar` and implement `events()`. Mount the concrete Chart component in a Livewire view:
 
 ```blade
 <livewire:sirius::chart

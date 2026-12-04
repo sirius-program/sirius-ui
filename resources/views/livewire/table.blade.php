@@ -33,7 +33,7 @@
                 <table style="--sir-table-data-columns: {{ count($columns) + ($rowActionsView !== null ? 1 : 0) }}; --sir-table-selection-width: {{ $bulkActionsView !== null ? '3rem' : '0rem' }}">
                     <colgroup>
                         @if ($bulkActionsView !== null)<col class="sir-table-selection-column">@endif
-                        @foreach ($columns as $column)<col>@endforeach
+                        @foreach ($columns as $column)<col @if($column->width !== null) style="width: {{ $column->width }};" @endif>@endforeach
                         @if ($rowActionsView !== null)<col>@endif
                     </colgroup>
                     <thead><tr>
@@ -41,7 +41,7 @@
                             <th scope="col" class="sir-table-selection"><x-sirius-internal-checkbox :id="$tableId.'-select-page'" :aria-label="__('sirius::sirius-ui.table.select_page')" :checked="$recordKeys !== [] && $pageSelected === count($recordKeys)" :data-table-checked="$recordKeys !== [] && $pageSelected === count($recordKeys) ? 'true' : 'false'" :indeterminate="$pageSelected > 0 && $pageSelected < count($recordKeys)" :disabled="$recordKeys === [] || $loading" wire:click="togglePageSelection" /></th>
                         @endif
                         @foreach ($columns as $column)
-                            <th scope="col" @if($column->sortable) aria-sort="{{ ($sortPositions[$column->key] ?? null) === 0 ? ($sorts[$column->key] === 'asc' ? 'ascending' : 'descending') : 'none' }}" @endif>
+                            <th scope="col" @if($column->class !== '') class="{{ $column->class }}" @endif @if($column->style !== '') style="{{ $column->style }}" @endif @if($column->sortable) aria-sort="{{ ($sortPositions[$column->key] ?? null) === 0 ? ($sorts[$column->key] === 'asc' ? 'ascending' : 'descending') : 'none' }}" @endif>
                                 @if ($column->sortable)
                                     <button type="button" wire:click="sortBy('{{ $column->key }}', $event.shiftKey)" title="{{ __('sirius::sirius-ui.table.sort_hint') }}" @if(isset($sortPositions[$column->key])) aria-label="{{ __('sirius::sirius-ui.table.sort_priority', ['column' => $column->label, 'direction' => __('sirius::sirius-ui.table.'.($sorts[$column->key] === 'asc' ? 'ascending' : 'descending')), 'priority' => $sortPositions[$column->key] + 1]) }}" @endif>{{ $column->label }}<span aria-hidden="true">{{ isset($sorts[$column->key]) ? ($sorts[$column->key] === 'asc' ? '↑' : '↓') : '↕' }}@if(count($sorts) > 1 && isset($sortPositions[$column->key]))<sup>{{ $sortPositions[$column->key] + 1 }}</sup>@endif</span></button>
                                 @else{{ $column->label }}@endif
@@ -56,7 +56,7 @@
                                     <td class="sir-table-selection"><x-sirius-internal-checkbox :id="$tableId.'-select-row-'.$loop->index" :aria-label="__('sirius::sirius-ui.table.select_record', ['id' => $recordKeys[$loop->index]])" :checked="in_array($recordKeys[$loop->index], $selectedIds, true)" :data-table-checked="in_array($recordKeys[$loop->index], $selectedIds, true) ? 'true' : 'false'" :disabled="$loading" wire:click="toggleSelection({{ \Illuminate\Support\Js::from($recordKeys[$loop->index]) }})" /></td>
                                 @endif
                                 @foreach ($columns as $column)
-                                    <td>@if($column->view !== null)@include($column->view, ['record' => $record, 'column' => $column])@else{{ $column->displayValue($record) }}@endif</td>
+                                    <td @if($column->class !== '') class="{{ $column->class }}" @endif @if($column->style !== '') style="{{ $column->style }}" @endif>@if($column->view !== null)@include($column->view, ['record' => $record, 'column' => $column])@else{{ $column->displayValue($record) }}@endif</td>
                                 @endforeach
                                 @if($rowActionsView !== null)<td><div class="sir-table-actions">@include($rowActionsView, ['record' => $record])</div></td>@endif
                             </tr>

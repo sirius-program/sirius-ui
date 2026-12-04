@@ -40,6 +40,30 @@ it('renders package filter widgets and native search inputs', function (): void 
     expect($html->evaluate('count(//input[@type="search"])'))->toBe(2.0);
 });
 
+it('renders column widths and shared cell classes and styles with escaped attribute values', function (string $width, string $class, string $style): void {
+    TableRecordFactory::new()->create();
+    $table = new TestTable;
+    $table->mount('styled-table');
+    $html = $table->render()->with(get_object_vars($table))->with('columns', [
+        new Column('name', 'Project', width: $width, class: $class, style: $style),
+        new Column('status', 'Status'),
+    ])->render();
+    $document = new DOMDocument;
+    @$document->loadHTML($html);
+    $xpath = new DOMXPath($document);
+
+    expect($xpath->evaluate('string(//colgroup/col[1]/@style)'))->toBe('width: ' . $width . ';');
+    foreach (['//thead/tr/th[1]', '//tbody/tr[1]/td[1]'] as $path) {
+        expect($xpath->evaluate('string(' . $path . '/@class)'))->toBe($class);
+        expect($xpath->evaluate('string(' . $path . '/@style)'))->toBe($style);
+    }
+    expect($xpath->evaluate('count(//colgroup/col[2]/@style | //thead/tr/th[2]/@class | //thead/tr/th[2]/@style | //tbody/tr[1]/td[2]/@class | //tbody/tr[1]/td[2]/@style)'))->toBe(0.0);
+    expect($xpath->evaluate('count(//*[@onmouseover])'))->toBe(0.0);
+})->with([
+    'custom presentation' => ['12rem', 'uppercase', 'font-variant-numeric: tabular-nums;'],
+    'quoted attributes'   => ['12rem" onmouseover="alert(1)', 'custom" onmouseover="alert(1)', 'color: red;" onmouseover="alert(1)'],
+]);
+
 it('applies canonical temporal filters and clears then resets a nonempty select default', function (string $type, string $value): void {
     TableRecordFactory::new()->create(['name' => 'Included', 'status' => 'paid']);
     TableRecordFactory::new()->create(['name' => 'Excluded', 'status' => 'paid', $type . '_value' => $type === 'date' ? '2028-03-01' : ($type === 'time' ? '10:30' : '2028-03-01 10:30:00')]);

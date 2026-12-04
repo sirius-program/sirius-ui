@@ -19,6 +19,9 @@ final readonly class Column
         public bool $sortable = false,
         public ?string $view = null,
         public ?Closure $format = null,
+        public ?string $width = null,
+        public string $class = '',
+        public string $style = '',
     ) {
         $this->field = $field ?? $key;
 

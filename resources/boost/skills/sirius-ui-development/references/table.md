@@ -6,7 +6,7 @@ Extend Sirius\Ui\Livewire\Table in app/Livewire. Implement protected query(): Bu
 
 Scope query() to authorized records BEFORE returning it; package search/sort/filter/pagination build on that source. Eloquent Builder remains database-backed; a Collection holds arrays/objects with a stable integer/string key. Default key is id; override recordKey(array|object $record): int|string if different. pageSizes(): array defaults [10,25,50].
 
-Column constructor: key, label, field=null (defaults key), searchable=false, sortable=false, view=null, format=null. Unique safe keys and query fields are required. format closure receives ($value,$record); return ordinary escaped text. view receives the record/cell context; inspect the installed livewire/table view when requiring extra variables. Never concatenate untrusted HTML into a formatting closure. Header click cycles ascending/descending/none; Shift-click preserves other sort columns.
+Column constructor: key, label, field=null (defaults key), searchable=false, sortable=false, view=null, format=null, width=null, class='', style=''. width accepts a CSS width such as '12rem' or '20%' on the col element; unspecified columns share the remaining space. class and style apply to the header and all data cells, including custom cell views. Unique safe keys and query fields are required. format closure receives ($value,$record); return ordinary escaped text. view receives the record/cell context; inspect the installed livewire/table view when requiring extra variables. Never concatenate untrusted HTML into a formatting closure. Header click cycles ascending/descending/none; Shift-click preserves other sort columns.
 
 ## Filters
 
