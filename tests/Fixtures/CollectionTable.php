@@ -9,6 +9,7 @@ use Illuminate\Support\Collection;
 use Sirius\Ui\Livewire\Table;
 use Sirius\Ui\Table\Column;
 use Sirius\Ui\Table\Filter;
+use Sirius\Ui\Table\RowNumberColumn;
 
 /** @extends Table<Model> */
 class CollectionTable extends Table
@@ -47,6 +48,7 @@ class CollectionTable extends Table
     protected function columns(): array
     {
         return [
+            new RowNumberColumn(width: '4rem'),
             new Column('name', 'Project', searchable: true, sortable: true),
             new Column('customer', 'Customer', field: 'details.customer', searchable: true, sortable: true),
             new Column('status', 'Status', sortable: true),

@@ -28,7 +28,24 @@ it('searches filters formats and paginates Collection records without a database
     $table = Livewire::test(CollectionTable::class, ['id' => 'collection', 'rows' => $rows, 'recordType' => $recordType])
         ->assertSee('1–2 · 2 shown of 3 data')->assertSee('href="/projects/p3"', false)
         ->assertSee('&lt;b&gt;Zebra:30&lt;/b&gt;', false)->assertDontSee('<b>Zebra:30</b>', false)->assertDontSee('Private');
-    $table->call('goToPage', 2)->assertSee('Beta')->assertDontSee('Zebra')
+    $rowNumbers = static function (string $html): array {
+        $document = new DOMDocument;
+        @$document->loadHTML($html);
+        $cells = (new DOMXPath($document))->query('//tbody/tr/td[1]');
+
+        $numbers = [];
+        foreach ($cells ?: [] as $cell) {
+            if ($cell instanceof DOMElement) {
+                $numbers[] = trim($cell->textContent);
+            }
+        }
+
+        return $numbers;
+    };
+    expect($rowNumbers($table->html()))->toBe(['1', '2']);
+    $table->call('goToPage', 2);
+    expect($rowNumbers($table->html()))->toBe(['3']);
+    $table->assertSee('Beta')->assertDontSee('Zebra')
         ->set('search', 'northstar')->assertSet('page', 1)->assertSee('Zebra')->assertSee('Alpha')->assertDontSee('Beta')
         ->set('filters.status', 'paid')->assertSee('1 shown of 1 data')->assertDontSee('Alpha')
         ->call('resetFilters')->assertSet('search', 'northstar')->assertSee('2 shown of 2 data');

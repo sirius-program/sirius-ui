@@ -7,7 +7,7 @@ namespace Sirius\Ui\Table;
 use Closure;
 use InvalidArgumentException;
 
-final readonly class Column
+readonly class Column
 {
     public string $field;
 

@@ -4,6 +4,10 @@ All notable changes to Sirius UI will be documented in this file.
 
 ## [0.1.2]
 
+### Added
+
+- Table - add RowNumberColumn()
+
 ### Fixed
 
 - Toast - prevent toast to change the font size and alignment when interacting with alert

@@ -1,6 +1,6 @@
 # Livewire Table
 
-Extend Sirius\Ui\Livewire\Table in app/Livewire. Implement protected query(): Builder|Collection and protected columns(): array. Use Sirius\Ui\Table\Column and Filter value objects. See recipes.md for an executable subclass.
+Extend Sirius\Ui\Livewire\Table in app/Livewire. Implement protected query(): Builder|Collection and protected columns(): array. Use Sirius\Ui\Table\Column and Filter value objects. Place `new \Sirius\Ui\Table\RowNumberColumn()` in columns() for consecutive positions across pages of the current results. See recipes.md for an executable subclass.
 
 ## Query and columns
 

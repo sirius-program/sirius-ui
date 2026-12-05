@@ -56,7 +56,7 @@
                                     <td class="sir-table-selection"><x-sirius-internal-checkbox :id="$tableId.'-select-row-'.$loop->index" :aria-label="__('sirius::sirius-ui.table.select_record', ['id' => $recordKeys[$loop->index]])" :checked="in_array($recordKeys[$loop->index], $selectedIds, true)" :data-table-checked="in_array($recordKeys[$loop->index], $selectedIds, true) ? 'true' : 'false'" :disabled="$loading" wire:click="toggleSelection({{ \Illuminate\Support\Js::from($recordKeys[$loop->index]) }})" /></td>
                                 @endif
                                 @foreach ($columns as $column)
-                                    <td @if($column->class !== '') class="{{ $column->class }}" @endif @if($column->style !== '') style="{{ $column->style }}" @endif>@if($column->view !== null)@include($column->view, ['record' => $record, 'column' => $column])@else{{ $column->displayValue($record) }}@endif</td>
+                                    <td @if($column->class !== '') class="{{ $column->class }}" @endif @if($column->style !== '') style="{{ $column->style }}" @endif>@if($column instanceof \Sirius\Ui\Table\RowNumberColumn){{ $records->firstItem() + $loop->parent->index }}@elseif($column->view !== null)@include($column->view, ['record' => $record, 'column' => $column])@else{{ $column->displayValue($record) }}@endif</td>
                                 @endforeach
                                 @if($rowActionsView !== null)<td><div class="sir-table-actions">@include($rowActionsView, ['record' => $record])</div></td>@endif
                             </tr>

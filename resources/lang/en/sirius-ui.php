@@ -58,6 +58,7 @@ return [
         'filters'        => 'Filters',
         'reset_filters'  => 'Reset filters',
         'all'            => 'All',
+        'row_number'     => '#',
         'actions'        => 'Actions',
         'bulk_actions'   => 'Bulk actions',
         'select_page'    => 'Select this page',

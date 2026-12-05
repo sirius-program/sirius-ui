@@ -3085,12 +3085,21 @@ dialog .sir-date-calendar.flatpickr-calendar, [data-sir-dropdown] .sir-date-cale
     overflow: auto;
 }
 
+@layer components {
+    .sir-table table {
+        text-align: start;
+    }
+
+    .sir-table th {
+        text-align: inherit;
+    }
+}
+
 .sir-table table {
     width: 100%;
     min-width: calc(var(--sir-table-data-columns) * 8rem + var(--sir-table-selection-width));
     table-layout: fixed;
     border-collapse: collapse;
-    text-align: start;
     font-size: var(--sir-font-size-sm);
 }
 
@@ -3098,7 +3107,6 @@ dialog .sir-date-calendar.flatpickr-calendar, [data-sir-dropdown] .sir-date-cale
     padding: .75rem;
     border-bottom: 1px solid var(--sir-color-border);
     border-inline-end: 1px solid var(--sir-color-border);
-    text-align: start;
     overflow-wrap: anywhere;
 }
 
@@ -3112,11 +3120,15 @@ dialog .sir-date-calendar.flatpickr-calendar, [data-sir-dropdown] .sir-date-cale
 }
 
 .sir-table th button {
-    display: flex;
-    gap: .5rem;
+    display: block;
+    text-align: inherit;
     width: 100%;
-    align-items: center;
     cursor: pointer;
+}
+
+.sir-table th button > span {
+    display: inline-block;
+    margin-inline-start: .5rem;
 }
 
 .sir-table th button:focus-visible, .sir-table-scroll:focus-visible {
