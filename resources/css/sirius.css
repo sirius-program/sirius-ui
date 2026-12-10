@@ -608,6 +608,48 @@
     }
 }
 
+/* Checkbox selection marks */
+
+@media (forced-colors: none) {
+    input.sir-choice[type="checkbox"]:not(.sir-switch) {
+        appearance: none;
+        display: grid;
+        place-items: center;
+        box-sizing: border-box;
+        background: var(--sir-color-surface);
+        border: 1px solid var(--sir-color-border);
+        border-radius: .15rem;
+    }
+
+    input.sir-choice[type="checkbox"]:not(.sir-switch):is(:checked, :indeterminate) {
+        background: var(--sir-color-primary);
+        border-color: var(--sir-color-primary);
+        color: var(--sir-color-on-primary);
+    }
+
+    input.sir-choice[type="checkbox"]:not(.sir-switch):is(:checked, :indeterminate)::before {
+        content: '';
+        width: .75em;
+        height: .75em;
+        background: currentColor;
+        clip-path: polygon(0 50%, 15% 35%, 39% 59%, 85% 8%, 100% 22%, 40% 91%);
+    }
+
+    input.sir-choice[type="checkbox"]:not(.sir-switch):indeterminate::before {
+        height: .18em;
+        clip-path: none;
+    }
+
+    input.sir-choice[type="checkbox"]:not(.sir-switch):focus-visible {
+        outline: 2px solid var(--sir-focus-ring);
+        outline-offset: 2px;
+    }
+
+    input.sir-choice[type="checkbox"]:not(.sir-switch):disabled {
+        opacity: .55;
+    }
+}
+
 @layer components {
     /* Popover and Tooltip positioning and arrows */
 

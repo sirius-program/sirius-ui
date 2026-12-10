@@ -2,6 +2,12 @@
 
 All notable changes to Sirius UI will be documented in this file.
 
+## [0.1.3]
+
+### Fixed
+
+- Checkbox - matches dark mode marks on mixed and checked standalone checkboxes
+
 ## [0.1.2]
 
 ### Added
