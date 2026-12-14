@@ -7,6 +7,7 @@ All notable changes to Sirius UI will be documented in this file.
 ### Fixed
 
 - Checkbox - matches dark mode marks on mixed and checked standalone checkboxes
+- Select - the options list now uses the Popover API
 
 ## [0.1.2]
 

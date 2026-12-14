@@ -6910,6 +6910,46 @@ if (!window[key]) {
     const list = value => value == null || value === '' ? [] : (Array.isArray(value) ? value : [value]).map(String);
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     const settings = ({ values, ...config }) => config;
+
+    // Keep options inside the widget for focus and outside-click handling, but
+    // paint them in the top layer so scroll containers never grow around them.
+    function attachOptions(tom, shell) {
+        const panel = tom.dropdown;
+        if (!panel.showPopover) return;
+        panel.popover = 'manual';
+        let frame;
+        function position() {
+            if (!tom.isOpen || !panel.isConnected) return;
+            const rect = shell.getBoundingClientRect();
+            if (!rect.width || !rect.height) {
+                tom.close();
+                return;
+            }
+            const width = Math.min(rect.width, document.documentElement.clientWidth);
+            const left = Math.max(0, Math.min(rect.left, document.documentElement.clientWidth - width));
+            const below = window.innerHeight - rect.bottom;
+            const above = rect.top;
+            const up = below < panel.scrollHeight + 6 && above > below;
+            const top = up ? 'auto' : rect.bottom + 'px';
+            const bottom = up ? window.innerHeight - rect.top + 'px' : 'auto';
+            const maxHeight = Math.max(0, (up ? above : below) - 4);
+            const styles = { left: left + 'px', width: width + 'px', top, bottom, maxHeight: maxHeight + 'px' };
+            for (const [name, value] of Object.entries(styles)) {
+                if (panel.style[name] !== value) panel.style[name] = value;
+            }
+            frame = requestAnimationFrame(position);
+        }
+        function close() {
+            cancelAnimationFrame(frame);
+            if (panel.matches(':popover-open')) panel.hidePopover();
+        }
+        tom.on('dropdown_open', () => {
+            panel.showPopover();
+            position();
+        });
+        tom.on('dropdown_close', close);
+        tom.on('destroy', close);
+    }
     function status(state, message) {
         state.message = message;
         const target = state.root.closest('.sir-field')?.querySelector('[data-sir-label-status]');
@@ -7118,6 +7158,7 @@ if (!window[key]) {
                 icon.classList.add('sir-icon'); action.replaceChildren(icon);
             }
             shell.append(tom.wrapper, state.clear, state.retry); ui.prepend(shell);
+            attachOptions(tom, shell);
             const actions = document.createElement('div'); actions.className = 'sir-select-pagination';
             actions.addEventListener('mousedown', event => event.preventDefault());
             actions.append(state.more); tom.dropdown.append(actions);

@@ -1571,6 +1571,15 @@ dialog .sir-date-calendar.flatpickr-calendar, [data-sir-dropdown] .sir-date-cale
     z-index: 30;
 }
 
+[data-select-ui] .ts-dropdown[popover] {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    height: auto;
+    overflow: auto;
+}
+
 [data-select-ui] .ts-dropdown .active {
     background: color-mix(in oklch, var(--sir-color-primary), transparent 85%);
     color: var(--sir-color-text);
