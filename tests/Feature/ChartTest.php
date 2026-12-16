@@ -18,7 +18,7 @@ it('renders a namespaced Chart with native data options and accessible content',
     @$dom->loadHTML($html);
     $root = $dom->getElementById('sales');
     expect($root)->not->toBeNull();
-    if ($root === null) {
+    if (!$root instanceof DOMElement) {
         throw new RuntimeException('Chart root was not rendered.');
     }
     $payload = json_decode($root->getAttribute('data-chart-payload'), true, flags: JSON_THROW_ON_ERROR);
