@@ -2,6 +2,12 @@
 
 All notable changes to Sirius UI will be documented in this file.
 
+## [0.1.4]
+
+### Fixed
+
+- Preserve dark mode while navigate using Livewire
+
 ## [0.1.3]
 
 ### Fixed

@@ -5,6 +5,22 @@ if (!window[owner]) {
     window[owner] = true;
     const visiblePasswords = new WeakSet();
 
+    // Livewire replaces <html> attributes, including stale classes from history.
+    document.addEventListener('livewire:navigating', event => {
+        const dark = document.documentElement.classList.contains('dark');
+        event.detail?.onSwap?.(() => document.documentElement.classList.toggle('dark', dark));
+    }, true);
+
+    // Livewire can resolve the new body's styles before the theme is restored.
+    // Keep color transitions off through the first paint, regardless of hook order.
+    new MutationObserver(records => {
+        if (!records.some(record => [...record.removedNodes].some(node => node instanceof HTMLBodyElement))) return;
+        const body = document.body;
+        if (!body) return;
+        body.setAttribute('data-sir-page-swap', '');
+        requestAnimationFrame(() => requestAnimationFrame(() => body.removeAttribute('data-sir-page-swap')));
+    }).observe(document.documentElement, { childList: true });
+
     function syncPassword(input) {
         const visible = visiblePasswords.has(input);
         const type = visible ? 'text' : 'password';

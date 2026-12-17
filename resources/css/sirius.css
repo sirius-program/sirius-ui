@@ -2300,6 +2300,15 @@ dialog .sir-date-calendar.flatpickr-calendar, [data-sir-dropdown] .sir-date-cale
         transition: background-color 150ms, opacity 150ms;
     }
 
+    /* Skip theme interpolation on a new page, retaining loading and thumb motion. */
+    body[data-sir-page-swap] .sir-button {
+        transition-property: opacity;
+    }
+
+    body[data-sir-page-swap] .sir-switch {
+        transition-property: none;
+    }
+
     .sir-button.sir-size--sm {
         font-size: var(--sir-font-size-sm);
         padding: .375rem .625rem;
